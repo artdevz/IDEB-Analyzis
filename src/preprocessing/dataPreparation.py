@@ -38,7 +38,7 @@ def ParseBrazilianNumber(column):
 
 def PrepareIDEB(rawPath):
     data = ReadCSV(
-        rawPath / "ideb_2.csv",
+        rawPath / "ideb.csv",
         encoding="utf-8",
         dtype={"CO_MUNICIPIO": "string"},
         na_values=["-"]
@@ -68,7 +68,7 @@ def PrepareIDEB(rawPath):
 
 def PrepareIncome(rawPath):
     data = ReadCSV(
-        rawPath / "tabela10295(1).csv",
+        rawPath / "renda.csv",
         encoding="utf-8",
         dtype={"Cód.": "string"}
     )
@@ -104,7 +104,7 @@ def PrepareIncome(rawPath):
 
 def PrepareLiteracy(rawPath):
     data = ReadCSV(
-        rawPath / "tabela9543.csv",
+        rawPath / "alfabetizacao.csv",
         encoding="utf-8",
         dtype={"Cód.": "string"}
     )
@@ -136,7 +136,7 @@ def PrepareLiteracy(rawPath):
 
 def PreparePopulation(rawPath):
     data = ReadCSV(
-        rawPath / "tabela10058.csv",
+        rawPath / "populacao.csv",
         encoding="utf-8",
         dtype={"Cód.": "string"}
     )
@@ -157,7 +157,7 @@ def PreparePopulation(rawPath):
 
 def PrepareSchools(rawPath):
     data = pd.read_csv(
-        rawPath / "microdados_ed_basica_2022.csv",
+        rawPath / "escolas.csv",
         sep=";",
         encoding="latin1",
         low_memory=False
@@ -212,7 +212,7 @@ def PrepareSchools(rawPath):
 
 def PrepareUrbanization(rawPath):
     data = ReadCSV(
-        rawPath / "tabela9923.csv",
+        rawPath / "urbanizacao.csv",
         encoding="utf-8",
         dtype={"Cód.": "string"}
     )
