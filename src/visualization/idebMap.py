@@ -3,7 +3,7 @@ from pathlib import Path
 
 import folium
 import pandas as pd
-from branca.colormap import LinearColormap
+from branca.colormap import StepColormap
 
 from src.preprocessing.dataPreparation import NormalizeCodCity
 
@@ -28,11 +28,23 @@ def CreateIDEBMap(dataset, geojsonPath, outputPath, codeProperty="CD_MUN"):
     if minimum == maximum:
         maximum = minimum + 0.001
 
-    colorScale = LinearColormap(
-        colors=["#d73027", "#fdae61", "#ffffbf", "#abd9e9", "#4575b4"],
+    colorScale = StepColormap(
+        colors=[
+            "#bb0016", # Muito Abaixo
+            "#f8733f", # Abaixo da Média
+            "#f5e083", # Acima da Média
+            "#6ac8ff", # Muito Acima
+        ],
+        index=[
+            0,
+            5,
+            6,
+            7,
+            10
+        ],
         vmin=minimum,
         vmax=maximum,
-        caption="IDEB - Vermelho (Menor) - Azul (Maior)"
+        caption="IDEB - Categorias de Desempenho"
     )
 
     idebByCode = {
